@@ -49,14 +49,19 @@ import typing as t
 
 def create_matrices() -> t.Tuple[np.ndarray, np.ndarray, np.ndarray]:
     # Write here your code
-    pass
-
+    matriz_0 = np.zeros((3, 3))
+    matriz_1 = np.ones((2, 4))
+    matriz_identitat = np.eye(4)
+    return matriz_0, matriz_1, matriz_identitat
 
 def manipulate_matrices(
     zeros_matrix: np.ndarray, ones_matrix: np.ndarray, identity_matrix: np.ndarray
 ) -> t.Tuple[np.ndarray, np.ndarray, np.ndarray]:
     # Write here your code
-    pass
+    zeros_matrix[1, 1] = 5
+    ones_matrix[:, 2] = 3
+    identity_matrix[np.arange(4), np.arange(3, -1, -1)] = 2
+    return zeros_matrix, ones_matrix, identity_matrix
 
 
 # Para probar el código:
@@ -70,6 +75,6 @@ def manipulate_matrices(
 #     ones_matrix,
 #     identity_matrix
 # )
-# print("Matriz de ceros modificada:\n", zeros_matrix_modif)
-# print("Matriz de unos modificada:\n", ones_matrix_modif)
-# print("Matriz identidad modificada:\n", identity_matrix_modif)
+#print("Matriz de ceros modificada:\n", zeros_matrix_modif)
+#print("Matriz de unos modificada:\n", ones_matrix_modif)
+#print("Matriz identidad modificada:\n", identity_matrix_modif)
