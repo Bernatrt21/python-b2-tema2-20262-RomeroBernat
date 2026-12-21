@@ -43,11 +43,11 @@ from pathlib import Path
 
 def read_csv_basic(file_path: str) -> pd.DataFrame:
     # Write here your code
-    pass
+    return pd.read_csv(file_path)
 
 def read_csv_header_issue(file_path: str, header_row: int) -> pd.DataFrame:
     # Write here your code
-    pass
+    return pd.read_csv(file_path, skiprows=header_row)
 
 def read_csv_multi_index(file_path: str, index_cols: t.List[str]) -> pd.DataFrame:
     # Write here your code
@@ -70,11 +70,11 @@ def read_csv_custom_separator(
 # df_basic = read_csv_basic(BASIC_CSV_PATH)
 # df_header_issue = read_csv_header_issue(HEADER_ISSUE_CSV_PATH, header_row=3)
 # df_multi_index = read_csv_multi_index(
-#     MULTI_INDEX_CSV_PATH, index_cols=["Brand", "Style"]
+#    MULTI_INDEX_CSV_PATH, index_cols=["Brand", "Style"]
 # )
 # df_semicolon = read_csv_custom_separator(SEMICOLON_CSV_PATH, separator=";", decimal=",")
 
 # # Mostrar los primeros registros de cada DataFrame
-# print(
-#     df_basic.head(), df_header_issue.head(), df_multi_index.head(), df_semicolon.head()
+#print(
+#   df_basic.head(), df_header_issue.head()
 # )
