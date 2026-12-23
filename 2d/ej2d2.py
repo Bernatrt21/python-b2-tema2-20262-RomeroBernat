@@ -40,8 +40,9 @@ def calculate_pearson_correlation(
     file_path: str, var1: str, var2: str
 ) -> (float, float):
     # Write here your code
-    pass
-
+    df = pd.read_csv(file_path, skiprows=14)
+    correlacio, valor_p = stats.pearsonr(df[var1], df[var2])
+    return correlacio, valor_p
 
 # Para probar el código, descomenta las siguientes líneas
 # if __name__ == "__main__":
