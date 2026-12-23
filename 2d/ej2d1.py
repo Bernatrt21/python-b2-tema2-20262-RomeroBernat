@@ -37,22 +37,25 @@ from scipy import stats
 
 def calculate_mean(file_path: str) -> float:
     # Write here your code
-    pass
+    csv = pd.read_csv(file_path)
+    return csv["Calificacions"].mean()
 
 
-def calculate_mean(file_path: str) -> float:
+def calculate_variance(file_path: str) -> float:
     # Write here your code
-    pass
-
+    csv = pd.read_csv(file_path)
+    return csv["Calificacions"].var()
 
 def calculate_skewness(file_path: str) -> float:
     # Write here your code
-    pass
+    csv = pd.read_csv(file_path)
+    return csv["Calificacioes"].skew()
 
 
 def calculate_kurtosis(file_path: str) -> float:
     # Write here your code
-    pass
+    csv = pd.read_csv(file_path)
+    return csv["Calificacioes"].kurt()
 
 
 # Para probar el código, descomenta las siguientes líneas
