@@ -40,19 +40,44 @@ import matplotlib.pyplot as plt
 
 def prepare_data_for_clustering(file_path: str) -> pd.DataFrame:
     # Write here your code
-    pass
-
+    cleanData = pd.read_csv(file_path)
+    cleanData = cleanData.select_dtypes(include=[np.number])
+    cleanData = cleanData.dropna()
+    escalat = StandardScaler()
+    CleanData_escalat = escalat.fit_transform(cleanData)
+    return CleanData_escalat
 
 def perform_kmeans_clustering(data: np.ndarray, n_clusters: int) -> np.ndarray:
     # Write here your code
-    pass
+    kmeans = KMeans(n_clusters=n_clusters, n_init=10, random_state=42)
+    kmeans.fit(data)
+    return kmeans.labels_
 
 
 def visualize_clusters(
     data: np.ndarray, labels: np.ndarray, is_testing_execution: bool = False
 ) -> Tuple[np.ndarray, plt.Figure, plt.Axes]:
     # Write here your code
-    pass
+    pca = PCA(n_components=2)
+    data_reduced = pca.fit_transform(data)
+    fig, ax = plt.subplots(figsize=(10, 7))
+    scatter = ax.scatter(
+        data_reduced[:, 0],
+        data_reduced[:, 1],
+        c=labels,
+        cmap="viridis",
+        marker="o",
+        edgecolor="k",
+        s=50,
+        alpha=0.6,
+    )
+    ax.set_title("Clusters formados por KMeans")
+    ax.set_xlabel("Componente principal 1")
+    ax.set_ylabel("Componente principal 2")
+    plt.colorbar(scatter, ax=ax)
+    if not is_testing_execution:
+        plt.show()
+    return data_reduced, fig, ax
 
 
 # Para probar el código, desconmenta las siguientes líneas
