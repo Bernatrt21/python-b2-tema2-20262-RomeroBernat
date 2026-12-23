@@ -43,17 +43,30 @@ import numpy as np
 
 def read_csv_basic(file_path: str) -> pd.DataFrame:
     # Write here your code
-    pass
+    return pd.read_csv(file_path)
 
 
 def custom_dataframe_describe(df: pd.DataFrame) -> pd.DataFrame:
     # Write here your code
-    pass
-
+    dt_estadistic = df.select_dtypes(include=[np.number])
+    estadisticas = pd.DataFrame(
+        {
+            "count": dt_estadistic.count(),
+            "mean" : dt_estadistic.mean(),
+            "meadian": dt_estadistic.median(),
+            "std" : dt_estadistic.std(),
+            "min" : dt_estadistic.min(),
+            "max" : dt_estadistic.max(),
+            "25%" : dt_estadistic.quantile(0.25),
+            "50%" : dt_estadistic.quantile(0.5),
+            "75%" : dt_estadistic.quantile(0.75),
+        }
+    )
+    return estadisticas.T
 
 def pandas_dataframe_describe(df: pd.DataFrame) -> pd.DataFrame:
     # Write here your code
-    pass
+    return df.describe()
 
 
 # Para probar el código, descomenta las siguientes líneas
