@@ -38,17 +38,25 @@ from sklearn.metrics import r2_score, mean_squared_error
 
 def prepare_data_for_regression(data: pd.DataFrame) -> Tuple:
     # Write here your code
-    pass
-
+    x = data.drop(columns=["MEDV"])
+    y = data["MEDV"]
+    x_train, x_test, y_train, y_test = train_test_split(
+        x, y, test_size=0.2, random_state=42
+    )
+    return x_train, x_test, y_train, y_test
 
 def perform_linear_regression(X_train, y_train) -> LinearRegression:
     # Write here your code
-    pass
-
+    RegressioL = LinearRegression()
+    RegressioL.fit(X_train, y_train)
+    return RegressioL 
 
 def evaluate_regression_model(model, X_test, y_test) -> Tuple[float, float]:
     # Write here your code
-    pass
+    y_pred = model.predict(X_test)
+    r2 = r2_score(y_test, y_pred)
+    rmse = np.sqrt(mean_squared_error(y_test, y_pred))
+    return r2, rmse
 
 
 # Para probar el código, descomenta las siguientes líneas
